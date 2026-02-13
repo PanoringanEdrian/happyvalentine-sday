@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Valentine's Day</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <audio id="valentineMusic" loop>
+    <source src="tahanan.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="valentineCard" class="card-wrapper" onclick="showPhoto()">
+    <div class="envelopeCard">
+      <div class="heart"></div>
+    </div>
+    <p class="tap-hint">Tap to Open</p>
+  </div>
+
+  <div id="photoUI" class="hidden">
+    <div class="photo-container" onclick="showLetter()">
+      <h1 class="photo-title">I love you so much baby</h1>
+      <div class="photo-frame">
+        <img src="rus.jpg" alt="Us" class="actual-photo">
+      </div>
+      <div class="mini-heart"></div>
+      <p class="click-hint">click me to go next</p>
+    </div>
+  </div>
+
+  <div id="nextUI" class="hidden">
+    <div class="message-container">
+      <h1 class="letter-title">Happy Valentine's Day</h1>
+      <div class="letter-body">
+        <p>
+          Dear Ji, <br><br>
+          Ikaw lang palagi, baby. Kahit sa mga araw na magulo at nakakapagod,
+          kahit mali sa tingin ng lahat, pipiliin po kita, sayo lang, ikaw lang. <br><br>
+          Happy Valentine's Day, Ji. Unang Valentine's na magkasama tayong dalawa. 
+          Masaya po ako, masaya akong nakilala kita, masaya akong naging tahanan kita. <br><br>
+          Alam kong nakakapagod minsan, pero nandito lang po ako. Walang nagbago at walang magbabago. 
+          Ikaw lang gusto kong makasama habang buhay, kahit dumating man yung araw na
+          kailangan na nating bitawan ang isa't-isa. <br><br>
+          Nasa tabi mo lang po ako, proud na proud sayo at masaya para sayo. Magiging kaibigan mo ako sa tuwing
+          pakiramdam mong nakalimutan ka na ng lahat. Magiging sandalan mo ako sa tuwing gusto mo nang magpahinga.
+          Magiging kakampi mo ako sa tuwing pakiramdam mo kalaban ka ng lahat. Magiging tahanan mo ako sa tuwing 
+          kailangan mo ng magmamahal at makikinig sa'yo. <br><br>
+          Gagawin ko lahat para maramdaman mong may isang taong kaya kang mahalin at kaya kang piliin. Kung kailangan kong
+          gumawa ng maraming handmade letters at paper flowers, gagawin ko, maramdaman mo lang na mahal kita, na ganoon kita kamahal, 
+          at ganoon kita mamahalin.
+          Mahal na mahal kita baby, sana hindi ka mapagod piliin ako, kahit mahirap. <br><br>
+          You deserve to be loved in many different ways. Happy Valentine's Day baby!
+        </p>
+      </div>
+      <button onclick="goBackToStart()" class="back-btn">Back</button>
+    </div>
+  </div>
+
+  <script>
+    const music = document.getElementById('valentineMusic');
+
+    function showPhoto() {
+      
+      music.volume = 0;
+      music.play().catch(e => console.log("Music blocked"));
+      
+      let fadeIn = setInterval(() => {
+        if (music.volume < 0.9) {
+          music.volume += 0.1;
+        } else {
+          clearInterval(fadeIn);
+        }
+      }, 200); 
+
+      document.getElementById('valentineCard').style.display = 'none';
+      document.getElementById('photoUI').classList.remove('hidden');
+    }
+
+    function showLetter() {
+      document.getElementById('photoUI').classList.add('hidden');
+      document.getElementById('nextUI').classList.remove('hidden');
+    }
+
+    function goBackToStart() {
+      document.getElementById('nextUI').classList.add('hidden');
+      document.getElementById('valentineCard').style.display = 'flex';
+      
+      music.pause();
+      music.currentTime = 0;
+    }
+  </script>
+
+</body>
+</html>
